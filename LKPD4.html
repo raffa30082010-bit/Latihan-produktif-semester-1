@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LKPD</title>
+</head>
+<body>
+<script>
+
+    //no 1
+    function cekGrade() {
+        try {
+            let PABP = 70;
+            let matematika = 82;
+            let DPK = 77;
+
+            let rataRata = (PABP + matematika + DPK) / 3;
+            let grade;
+
+            if (rataRata >= 80 && rataRata <= 100) {
+                grade = "A";
+            } else if (rataRata >= 75 && rataRata < 80) {
+                grade = "B";
+            } else if (rataRata >= 65 && rataRata < 75) {
+                grade = "C";
+            } else if (rataRata >= 45 && rataRata < 65) {
+                grade = "D";
+            } else if (rataRata >= 0 && rataRata < 45) {
+                grade = "E";
+            } else {
+                grade = "K";
+            }
+
+            alert(
+                "Rata-rata nilai: " + rataRata.toFixed(2) +
+                "\nGrade: " + grade
+            );
+
+        } catch (error) {
+            alert("Terjadi kesalahan: " + error.message);
+
+        } finally {
+            console.log("Pemeriksaan grade selesai");
+        }
+    }
+
+    cekGrade();
+
+
+    //no 2
+    function cekPegawai() {
+        try {
+            let kode = prompt("Masukkan kode pegawai (11 digit):");
+
+            if (kode === null || !/^\d{11}$/.test(kode)) {
+                throw new Error("Kode pegawai harus terdiri dari 11 digit!");
+            }
+
+            let golongan = Number(kode.substring(0, 1));
+            let tanggal = Number(kode.substring(1, 3));
+            let bulan = Number(kode.substring(3, 5));
+            let tahun = Number(kode.substring(5, 9));
+            let nomorUrut = kode.substring(9, 11);
+
+            let namaBulan = [
+                "JANUARI", "FEBRUARI", "MARET",
+                "APRIL", "MEI", "JUNI",
+                "JULI", "AGUSTUS", "SEPTEMBER",
+                "OKTOBER", "NOVEMBER", "DESEMBER"
+            ];
+
+            if (
+                golongan < 1 || golongan > 4 ||
+                bulan < 1 || bulan > 12
+            ) {
+                throw new Error("Golongan atau bulan tidak valid!");
+            }
+
+            let jumlahHari = new Date(tahun, bulan, 0).getDate();
+
+            if (tanggal < 1 || tanggal > jumlahHari) {
+                throw new Error("Tanggal lahir tidak valid!");
+            }
+
+            alert(
+                "Golongan: " + golongan +
+                "\nTanggal lahir: " + tanggal + " " + namaBulan[bulan - 1] + " " + tahun +
+                "\nNomor urut: " + nomorUrut
+            );
+
+        } catch (error) {
+            alert("Terjadi kesalahan: " + error.message);
+
+        } finally {
+            console.log("Pemeriksaan kode pegawai selesai");
+        }
+    }
+
+    cekPegawai();
+
+
+    //no 3
+    function tambahWaktu() {
+        try {
+            let waktu = prompt("Masukkan waktu (hh:mm:ss):");
+
+            if (waktu === null || !/^\d{2}:\d{2}:\d{2}$/.test(waktu)) {
+                throw new Error("Format waktu harus hh:mm:ss!");
+            }
+
+            let bagianWaktu = waktu.split(":");
+
+            let jam = Number(bagianWaktu[0]);
+            let menit = Number(bagianWaktu[1]);
+            let detik = Number(bagianWaktu[2]);
+
+            if (
+                jam < 0 || jam > 23 ||
+                menit < 0 || menit > 59 ||
+                detik < 0 || detik > 59
+            ) {
+                throw new Error("Waktu yang dimasukkan tidak valid!");
+            }
+
+            let totalDetik = (jam * 3600) + (menit * 60) + detik;
+
+            totalDetik = (totalDetik + 1) % 86400;
+
+            let jamBaru = Math.floor(totalDetik / 3600);
+            let sisaDetik = totalDetik % 3600;
+            let menitBaru = Math.floor(sisaDetik / 60);
+            let detikBaru = sisaDetik % 60;
+
+            alert(
+                "Waktu setelah ditambah 1 detik: " +
+                String(jamBaru).padStart(2, "0") + ":" +
+                String(menitBaru).padStart(2, "0") + ":" +
+                String(detikBaru).padStart(2, "0")
+            );
+
+        } catch (error) {
+            alert("Terjadi kesalahan: " + error.message);
+
+        } finally {
+            console.log("Penambahan waktu selesai");
+        }
+    }
+
+    tambahWaktu();
+
+</script>
+</body>
+</html>
+
+</html>

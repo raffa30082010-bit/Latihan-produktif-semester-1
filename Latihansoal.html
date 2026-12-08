@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan JavaScript</title>
+</head>
+<body>
+<script>
+
+    //no 1
+    function bilanganTerbesar() {
+        try {
+            let angka1 = Number(prompt("Masukkan angka pertama:"));
+            let angka2 = Number(prompt("Masukkan angka kedua:"));
+            let angka3 = Number(prompt("Masukkan angka ketiga:"));
+
+            if (
+                !Number.isInteger(angka1) ||
+                !Number.isInteger(angka2) ||
+                !Number.isInteger(angka3)
+            ) {
+                throw new Error("Input harus berupa bilangan integer!");
+            }
+
+            let terbesar;
+
+            if (angka1 >= angka2 && angka1 >= angka3) {
+                terbesar = angka1;
+            } else if (angka2 >= angka1 && angka2 >= angka3) {
+                terbesar = angka2;
+            } else {
+                terbesar = angka3;
+            }
+
+            alert("Bilangan terbesar adalah: " + terbesar);
+
+        } catch (error) {
+            alert("Terjadi kesalahan: " + error.message);
+
+        } finally {
+            console.log("Pemeriksaan bilangan terbesar selesai");
+        }
+    }
+
+    bilanganTerbesar();
+
+
+    //no 2
+    function cekAngka() {
+        try {
+            let angka = Number(prompt("Masukkan sebuah angka (tidak boleh nol):"));
+
+            if (!Number.isInteger(angka) || angka == 0) {
+                throw new Error("Angka harus integer dan tidak boleh nol!");
+            }
+
+            let jenisBilangan;
+            let sifatBilangan;
+
+            if (angka > 0) {
+                jenisBilangan = "Positif";
+            } else {
+                jenisBilangan = "Negatif";
+            }
+
+            if (angka % 2 == 0) {
+                sifatBilangan = "Genap";
+            } else {
+                sifatBilangan = "Ganjil";
+            }
+
+            alert(
+                "Angka: " + angka +
+                "\nJenis: " + jenisBilangan +
+                "\nSifat: " + sifatBilangan
+            );
+
+        } catch (error) {
+            alert("Terjadi kesalahan: " + error.message);
+
+        } finally {
+            console.log("Pemeriksaan angka selesai");
+        }
+    }
+
+    cekAngka();
+
+
+    //no 3
+    function cekSaklar() {
+        try {
+            let saklar = Number(prompt("Masukkan posisi saklar (0 atau 1):"));
+
+            if (saklar != 0 && saklar != 1) {
+                throw new Error("Input hanya boleh 0 atau 1!");
+            }
+
+            if (saklar == 0) {
+                alert("Kondisi lampu: OFF");
+            } else {
+                alert("Kondisi lampu: ON");
+            }
+
+        } catch (error) {
+            alert("Terjadi kesalahan: " + error.message);
+
+        } finally {
+            console.log("Pemeriksaan saklar selesai");
+        }
+    }
+
+    cekSaklar();
+
+
+    //no 4
+    function hitungHarga() {
+        try {
+            let harga1 = Number(prompt("Masukkan harga barang pertama:"));
+            let harga2 = Number(prompt("Masukkan harga barang kedua:"));
+            let harga3 = Number(prompt("Masukkan harga barang ketiga:"));
+
+            if (
+                !Number.isFinite(harga1) ||
+                !Number.isFinite(harga2) ||
+                !Number.isFinite(harga3) ||
+                harga1 < 0 || harga2 < 0 || harga3 < 0
+            ) {
+                throw new Error("Harga barang tidak valid!");
+            }
+
+            let totalHarga = harga1 + harga2 + harga3;
+            let diskon = 0;
+
+            if (totalHarga > 1000000) {
+                diskon = totalHarga * 0.10;
+            }
+
+            let totalBayar = totalHarga - diskon;
+
+            alert(
+                "Total harga: Rp " + totalHarga.toLocaleString("id-ID") +
+                "\nDiskon: Rp " + diskon.toLocaleString("id-ID") +
+                "\nTotal bayar: Rp " + totalBayar.toLocaleString("id-ID")
+            );
+
+        } catch (error) {
+            alert("Terjadi kesalahan: " + error.message);
+
+        } finally {
+            console.log("Perhitungan harga selesai");
+        }
+    }
+
+    hitungHarga();
+
+
+    //no 5
+    function hitungLembur() {
+        try {
+            let jamLembur = Number(prompt("Masukkan jumlah jam lembur:"));
+            let gajiLembur;
+
+            if (!Number.isFinite(jamLembur) || jamLembur < 0) {
+                throw new Error("Jam lembur tidak valid!");
+            }
+
+            if (jamLembur < 6) {
+                gajiLembur = 100000;
+            } else if (jamLembur == 6) {
+                gajiLembur = 200000;
+            } else {
+                gajiLembur = 300000;
+            }
+
+            alert(
+                "Jam lembur: " + jamLembur +
+                "\nGaji lembur: Rp " + gajiLembur.toLocaleString("id-ID")
+            );
+
+        } catch (error) {
+            alert("Terjadi kesalahan: " + error.message);
+
+        } finally {
+            console.log("Perhitungan lembur selesai");
+        }
+    }
+
+    hitungLembur();
+
+
+    //no 6
+    function cekPintuAir() {
+        try {
+            let tinggiAir = Number(prompt("Masukkan tinggi air (meter):"));
+            let status;
+
+            if (!Number.isFinite(tinggiAir) || tinggiAir < 0) {
+                throw new Error("Tinggi air tidak valid!");
+            }
+
+            if (tinggiAir <= 500.0) {
+                status = "AMAN";
+            } else if (tinggiAir <= 600.0) {
+                status = "WASPADA";
+            } else if (tinggiAir <= 650.0) {
+                status = "SIAGA 2";
+            } else {
+                status = "SIAGA 1";
+            }
+
+            alert(
+                "Tinggi air: " + tinggiAir + " meter" +
+                "\nStatus: " + status
+            );
+
+        } catch (error) {
+            alert("Terjadi kesalahan: " + error.message);
+
+        } finally {
+            console.log("Pemeriksaan pintu air selesai");
+        }
+    }
+
+    cekPintuAir();
+
+</script>
+</body>
+</html>

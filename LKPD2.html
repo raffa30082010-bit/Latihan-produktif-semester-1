@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LKPD 2</title>
+</head>
+<body>
+<script>
+
+    //no 1
+    try {
+        let nama = prompt("Masukkan nama:");
+        let RPgajipokok = Number(prompt("Masukkan gaji pokok:"));
+
+        if (nama == "" || nama == null || !Number.isFinite(RPgajipokok) || RPgajipokok <= 0) {
+            throw new Error("Nama atau gaji pokok tidak valid!");
+        }
+
+        let tunjangan = RPgajipokok * 0.2;
+        let pajak = RPgajipokok * 0.15;
+        let RPgajibersih = RPgajipokok - pajak + tunjangan;
+
+        alert("======= Gaji Karyawan =======\n\n" +
+            "Nama Karyawan: " + nama + "\n" +
+            "RP Gaji Pokok Karyawan: " + RPgajipokok + "\n" +
+            "Tunjangan Karyawan: " + tunjangan + "\n" +
+            "Pajak Karyawan: " + pajak + "\n" +
+            "RP Gaji Bersih Karyawan: " + RPgajibersih);
+
+    } catch (error) {
+        alert("Terjadi kesalahan: " + error.message);
+
+    } finally {
+        console.log("Perhitungan gaji selesai");
+    }
+
+
+    //no 2
+    try {
+        let jam = Number(prompt("Masukkan Jam:"));
+        let menit = Number(prompt("Masukkan Menit:"));
+        let detik = Number(prompt("Masukkan Detik:"));
+
+        if (
+            !Number.isInteger(jam) ||
+            !Number.isInteger(menit) ||
+            !Number.isInteger(detik) ||
+            jam < 0 || menit < 0 || menit >= 60 ||
+            detik < 0 || detik >= 60
+        ) {
+            throw new Error("Input waktu tidak valid!");
+        }
+
+        let totaldetik = (jam * 3600) + (menit * 60) + detik;
+
+        alert(`Total detik adalah: ${totaldetik}`);
+
+    } catch (error) {
+        alert("Terjadi kesalahan: " + error.message);
+
+    } finally {
+        console.log("Konversi waktu selesai");
+    }
+
+
+    //no 3
+    try {
+        let jumlahdetik = Number(prompt("Masukkan Total Detik:"));
+
+        if (!Number.isInteger(jumlahdetik) || jumlahdetik < 0) {
+            throw new Error("Total detik harus bilangan bulat positif!");
+        }
+
+        let jam3 = Math.floor(jumlahdetik / 3600);
+        let Sisadetikjam = jumlahdetik % 3600;
+        let menit3 = Math.floor(Sisadetikjam / 60);
+        let sisadetikmenit = Sisadetikjam % 60;
+
+        alert("======== Hitung Konversi Waktu ========\n" +
+            "Jam: " + jam3 + "\n" +
+            "Menit: " + menit3 + "\n" +
+            "Detik: " + sisadetikmenit);
+
+    } catch (error) {
+        alert("Terjadi kesalahan: " + error.message);
+
+    } finally {
+        console.log("Konversi total detik selesai");
+    }
+
+</script>
+</body>
+</html>

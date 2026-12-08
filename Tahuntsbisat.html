@@ -1,0 +1,116 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tahuntabisat</title>
+ </head>
+ <body>
+    <script>
+        //for
+
+function year() {
+    try {
+        let awal = 1600;
+        let akhir = 2026;
+
+        if (awal > akhir) {
+            throw new Error("Rentang tahun tidak valid!");
+        }
+
+        for (let i = awal; i <= akhir; i++) {
+            if (i % 400 === 0) {
+                console.log("Tahun kabisat " + i);
+            } else if (i % 100 === 0) {
+                console.log("Bukan " + i);
+            } else if (i % 4 === 0) {
+                console.log("Tahun kabisat " + i);
+            } else {
+                console.log("Bukan " + i);
+            }
+        }
+
+    } catch (error) {
+        console.log("Terjadi kesalahan: " + error.message);
+
+    } finally {
+        console.log("Pemeriksaan tahun selesai");
+    }
+}
+
+year();
+
+        // while
+
+function tahun() {
+    try {
+        let a = 1600;
+        let akhir = 2026;
+
+        if (a > akhir) {
+            throw new Error("Rentang tahun tidak valid!");
+        }
+
+        while (a <= akhir) {
+            if (a % 400 === 0) {
+                console.log("Tahun kabisat " + a);
+            } else if (a % 100 === 0) {
+                console.log("Bukan " + a);
+            } else if (a % 4 === 0) {
+                console.log("Tahun kabisat " + a);
+            } else {
+                console.log("Bukan " + a);
+            }
+
+            a++;
+        }
+
+    } catch (error) {
+        console.log("Terjadi kesalahan: " + error.message);
+
+    } finally {
+        console.log("Pemeriksaan tahun selesai");
+    }
+}
+
+tahun();
+
+        // do while
+
+function abad() {
+    try {
+        let b = 1600;
+        let akhir = 2026;
+
+        if (b > akhir) {
+            throw new Error("Rentang tahun tidak valid!");
+        }
+
+        do {
+            if (b % 400 === 0) {
+                console.log("Tahun kabisat " + b);
+            } else if (b % 100 === 0) {
+                console.log("Bukan " + b);
+            } else if (b % 4 === 0) {
+                console.log("Tahun kabisat " + b);
+            } else {
+                console.log("Bukan " + b);
+            }
+
+            b++;
+
+        } while (b <= akhir);
+
+    } catch (error) {
+        console.log("Terjadi kesalahan: " + error.message);
+
+    } finally {
+        console.log("Pemeriksaan tahun selesai");
+    }
+}
+
+abad();
+
+    </script>
+ </body>
+ </html>

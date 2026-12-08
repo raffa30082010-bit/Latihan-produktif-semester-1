@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LKPD Perulangan</title>
+</head>
+<body>
+<script>
+
+    //no 1
+    function cetakBilangan() {
+        try {
+            for (let i = 1; i <= 50; i++) {
+                console.log(i);
+            }
+
+        } catch (error) {
+            console.log("Terjadi kesalahan: " + error.message);
+
+        } finally {
+            console.log("Pencetakan bilangan selesai");
+        }
+    }
+
+    cetakBilangan();
+
+
+    //no 2
+    function cetakGanjil() {
+        try {
+            for (let i = 1; i <= 50; i += 2) {
+                console.log(i);
+            }
+
+        } catch (error) {
+            console.log("Terjadi kesalahan: " + error.message);
+
+        } finally {
+            console.log("Pencetakan bilangan ganjil selesai");
+        }
+    }
+
+    cetakGanjil();
+
+
+    //no 3
+    function cetakGenap() {
+        try {
+            for (let i = 2; i <= 50; i += 2) {
+                console.log(i);
+            }
+
+        } catch (error) {
+            console.log("Terjadi kesalahan: " + error.message);
+
+        } finally {
+            console.log("Pencetakan bilangan genap selesai");
+        }
+    }
+
+    cetakGenap();
+
+
+    //no 4
+    function cetakGanjilGenap() {
+        try {
+            for (let i = 1; i <= 50; i++) {
+                if (i % 2 == 0) {
+                    console.log(i + " bilangan genap");
+                } else {
+                    console.log(i + " bilangan ganjil");
+                }
+            }
+
+        } catch (error) {
+            console.log("Terjadi kesalahan: " + error.message);
+
+        } finally {
+            console.log("Pemeriksaan ganjil dan genap selesai");
+        }
+    }
+
+    cetakGanjilGenap();
+
+
+    //no 5
+    function hitungBilangan() {
+        try {
+            let terbesar;
+            let terkecil;
+            let total = 0;
+
+            for (let i = 1; i <= 20; i++) {
+                let input = prompt("Masukkan bilangan ke-" + i + ":");
+
+                if (input === null || input.trim() === "") {
+                    throw new Error("Input tidak boleh kosong!");
+                }
+
+                let angka = Number(input);
+
+                if (!Number.isFinite(angka)) {
+                    throw new Error("Input harus berupa angka!");
+                }
+
+                if (i == 1) {
+                    terbesar = angka;
+                    terkecil = angka;
+                }
+
+                if (angka > terbesar) {
+                    terbesar = angka;
+                }
+
+                if (angka < terkecil) {
+                    terkecil = angka;
+                }
+
+                total += angka;
+            }
+
+            let rataRata = total / 20;
+
+            alert(
+                "Bilangan terbesar: " + terbesar +
+                "\nBilangan terkecil: " + terkecil +
+                "\nRata-rata: " + rataRata
+            );
+
+        } catch (error) {
+            alert("Terjadi kesalahan: " + error.message);
+
+        } finally {
+            console.log("Perhitungan 20 bilangan selesai");
+        }
+    }
+
+    hitungBilangan();
+
+</script>
+</body>
+</html>
+
+</body>
+</html>

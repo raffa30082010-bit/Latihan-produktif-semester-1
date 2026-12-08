@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LKPD 3</title>
+</head>
+<body>
+<script>
+
+    //no 1
+    let berat = Number(prompt("Masukkan berat buah (dalam kg):"));
+
+    try {
+        if (!Number.isFinite(berat) || berat <= 0) {
+            throw new Error("Berat buah harus lebih dari 0!");
+        }
+
+        function hargabuah(berat) {
+            let hargaPer100gram = 500;
+
+            let totalHarga = berat * hargaPer100gram * 10;
+            let diskon = totalHarga * 0.05;
+            let setelahdiskon = totalHarga - diskon;
+
+            return {
+                totalHarga: totalHarga,
+                diskon: diskon,
+                setelahdiskon: setelahdiskon
+            };
+        }
+
+        let hasil = hargabuah(berat);
+
+        window.alert(
+            "Total harga sebelum diskon: Rp " + hasil.totalHarga.toLocaleString('id-ID') +
+            "\nDiskon: Rp " + hasil.diskon.toLocaleString('id-ID') +
+            "\nHarga setelah diskon: Rp " + hasil.setelahdiskon.toLocaleString('id-ID')
+        );
+
+    } catch (error) {
+        alert("Terjadi kesalahan: " + error.message);
+
+    } finally {
+        console.log("Perhitungan harga buah selesai");
+    }
+
+
+    //no 2
+    let angka = Number(prompt("Masukkan angka:"));
+
+    try {
+        if (!Number.isInteger(angka) || angka < 0 || angka > 999) {
+            throw new Error("Masukkan bilangan bulat dari 0 sampai 999!");
+        }
+
+        let satuan = angka % 10;
+        let puluhan = Math.floor((angka % 100) / 10);
+        let ratusan = Math.floor((angka % 1000) / 100);
+
+        alert(
+            "Ratusan: " + ratusan + "\n" +
+            "Puluhan: " + puluhan + "\n" +
+            "Satuan: " + satuan
+        );
+
+    } catch (error) {
+        alert("Terjadi kesalahan: " + error.message);
+
+    } finally {
+        console.log("Pemisahan angka selesai");
+    }
+
+
+    //no 3
+    let temperatur = Number(prompt("Masukkan temperatur Fahrenheit:"));
+
+    try {
+        if (!Number.isFinite(temperatur)) {
+            throw new Error("Temperatur harus berupa angka!");
+        }
+
+        function cekTemperatur() {
+            if (temperatur > 300) {
+                return "Panas";
+            } else if (temperatur < 250) {
+                return "Dingin";
+            } else {
+                return "Normal";
+            }
+        }
+
+        let hasilTemperatur = cekTemperatur();
+
+        alert(
+            "Temperatur: " + temperatur + "°F\n" +
+            "Kondisi: " + hasilTemperatur
+        );
+
+    } catch (error) {
+        alert("Terjadi kesalahan: " + error.message);
+
+    } finally {
+        console.log("Pemeriksaan temperatur selesai");
+    }
+
+</script>
+</body>
+</html>

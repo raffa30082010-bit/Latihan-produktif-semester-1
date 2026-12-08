@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LKPD 1</title>
+</head>
+<body>
+    <script>
+        //no 1
+        let gelasA = "Hijau";
+        let gelasB = "Merah";
+        let bantuan;
+
+        try {
+            if (gelasA == "" || gelasB == "") {
+                throw new Error("Kedua gelas tidak boleh kosong!");
+            }
+
+            bantuan = gelasA;
+            gelasA = gelasB;
+            gelasB = bantuan;
+
+            console.log("Air gelas berhasil ditukar");
+
+        } catch (error) {
+            console.log("Terjadi kesalahan: " + error.message);
+
+        } finally {
+            console.log("Gelas A: " + gelasA);
+            console.log("Gelas B: " + gelasB);
+            console.log("Proses selesai");
+        }
+
+
+        //no 2
+        let angka1 = Number(prompt("Masukkan angka pertama:"));
+        let angka2 = Number(prompt("Masukkan angka kedua:"));
+        let angka3 = Number(prompt("Masukkan angka ketiga:"));
+
+        try {
+            if (
+                !Number.isInteger(angka1) ||
+                !Number.isInteger(angka2) ||
+                !Number.isInteger(angka3)
+            ) {
+                throw new Error("Input harus berupa bilangan bulat!");
+            }
+
+            let terbesar;
+
+            if (angka1 >= angka2 && angka1 >= angka3) {
+                terbesar = angka1;
+            } else if (angka2 >= angka1 && angka2 >= angka3) {
+                terbesar = angka2;
+            } else {
+                terbesar = angka3;
+            }
+
+            alert("Bilangan terbesar: " + terbesar);
+
+        } catch (error) {
+            alert("Terjadi kesalahan: " + error.message);
+
+        } finally {
+            console.log("Pemeriksaan nomor 2 selesai");
+        }
+
+
+        //no 3
+        let angka4 = Number(prompt("Masukkan angka pertama:"));
+        let angka5 = Number(prompt("Masukkan angka kedua:"));
+        let angka6 = Number(prompt("Masukkan angka ketiga:"));
+
+        try {
+            if (
+                !Number.isInteger(angka4) ||
+                !Number.isInteger(angka5) ||
+                !Number.isInteger(angka6)
+            ) {
+                throw new Error("Input harus berupa bilangan bulat!");
+            }
+
+            if (angka4 >= angka5 && angka4 >= angka6) {
+                alert("Bilangan terbesar: " + angka4);
+            } else if (angka5 >= angka4 && angka5 >= angka6) {
+                alert("Bilangan terbesar: " + angka5);
+            } else {
+                alert("Bilangan terbesar: " + angka6);
+            }
+
+        } catch (error) {
+            alert("Terjadi kesalahan: " + error.message);
+
+        } finally {
+            console.log("Pemeriksaan nomor 3 selesai");
+        }
+
+    </script>
+</body>
+</html>

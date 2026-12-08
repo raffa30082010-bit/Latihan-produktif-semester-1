@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LKPD 6</title>
+</head>
+<body>
+<script>
+
+    //no 1
+    function juaraKelas() {
+        try {
+            let juara = "";
+            let nilaiTertinggi = 0;
+            let rataRataJuara = 0;
+
+            for (let i = 1; i <= 15; i++) {
+                let nama = prompt("Masukkan nama siswa ke-" + i);
+
+                if (nama === null || nama.trim() === "") {
+                    throw new Error("Nama siswa tidak boleh kosong!");
+                }
+
+                let MTK = Number(prompt("Nilai MTK " + nama));
+                let INDO = Number(prompt("Nilai INDO " + nama));
+                let INGG = Number(prompt("Nilai INGG " + nama));
+                let DPK = Number(prompt("Nilai DPK " + nama));
+                let Agama = Number(prompt("Nilai Agama " + nama));
+
+                let kehadiran = Number(prompt("Persentase kehadiran " + nama));
+
+                if (
+                    !Number.isFinite(MTK) || !Number.isFinite(INDO) ||
+                    !Number.isFinite(INGG) || !Number.isFinite(DPK) ||
+                    !Number.isFinite(Agama) ||
+                    MTK < 0 || MTK > 100 ||
+                    INDO < 0 || INDO > 100 ||
+                    INGG < 0 || INGG > 100 ||
+                    DPK < 0 || DPK > 100 ||
+                    Agama < 0 || Agama > 100 ||
+                    kehadiran < 0 || kehadiran > 100 ||
+                    !Number.isFinite(kehadiran)
+                ) {
+                    throw new Error("Nilai atau kehadiran tidak valid!");
+                }
+
+                let totalNilai = MTK + INDO + INGG + DPK + Agama;
+                let rataRata = totalNilai / 5;
+
+                if (totalNilai >= 475 && kehadiran == 100) {
+                    if (totalNilai > nilaiTertinggi) {
+                        nilaiTertinggi = totalNilai;
+                        rataRataJuara = rataRata;
+                        juara = nama;
+                    }
+                }
+            }
+
+            if (juara != "") {
+                alert(
+                    "===== JUARA KELAS =====\n" +
+                    "Nama: " + juara +
+                    "\nTotal Nilai: " + nilaiTertinggi +
+                    "\nRata-rata: " + rataRataJuara
+                );
+            } else {
+                alert("Tidak ada siswa yang memenuhi syarat juara kelas.");
+            }
+
+        } catch (error) {
+            alert("Terjadi kesalahan: " + error.message);
+
+        } finally {
+            console.log("Pencarian juara kelas selesai");
+        }
+    }
+
+    juaraKelas();
+
+
+    //no 2
+    function penjualanTiket() {
+        try {
+            let hargaVIP = Number(prompt("Masukkan harga tiket VIP:"));
+            let hargaEksekutif = Number(prompt("Masukkan harga tiket Eksekutif:"));
+            let hargaEkonomi = Number(prompt("Masukkan harga tiket Ekonomi:"));
+
+            let tiketVIP = Number(prompt("Jumlah tiket VIP terjual:"));
+            let tiketEksekutif = Number(prompt("Jumlah tiket Eksekutif terjual:"));
+            let tiketEkonomi = Number(prompt("Jumlah tiket Ekonomi terjual:"));
+
+            if (
+                !Number.isFinite(hargaVIP) ||
+                !Number.isFinite(hargaEksekutif) ||
+                !Number.isFinite(hargaEkonomi) ||
+                hargaVIP <= 0 || hargaEksekutif <= 0 || hargaEkonomi <= 0
+            ) {
+                throw new Error("Harga tiket tidak valid!");
+            }
+
+            if (
+                !Number.isInteger(tiketVIP) ||
+                !Number.isInteger(tiketEksekutif) ||
+                !Number.isInteger(tiketEkonomi) ||
+                tiketVIP < 0 || tiketVIP > 50 ||
+                tiketEksekutif < 0 || tiketEksekutif > 50 ||
+                tiketEkonomi < 0 || tiketEkonomi > 50
+            ) {
+                throw new Error("Jumlah tiket harus 0 sampai 50!");
+            }
+
+            let keuntunganVIP;
+            let keuntunganEksekutif;
+            let keuntunganEkonomi = 0.07;
+
+            if (tiketVIP >= 35) {
+                keuntunganVIP = 0.25;
+            } else if (tiketVIP >= 20) {
+                keuntunganVIP = 0.15;
+            } else {
+                keuntunganVIP = 0.05;
+            }
+
+            if (tiketEksekutif >= 40) {
+                keuntunganEksekutif = 0.20;
+            } else if (tiketEksekutif >= 20) {
+                keuntunganEksekutif = 0.10;
+            } else {
+                keuntunganEksekutif = 0.02;
+            }
+
+            let uangVIP = hargaVIP * tiketVIP;
+            let uangEksekutif = hargaEksekutif * tiketEksekutif;
+            let uangEkonomi = hargaEkonomi * tiketEkonomi;
+
+            let hasilVIP = uangVIP * keuntunganVIP;
+            let hasilEksekutif = uangEksekutif * keuntunganEksekutif;
+            let hasilEkonomi = uangEkonomi * keuntunganEkonomi;
+
+            let totalKeuntungan = hasilVIP + hasilEksekutif + hasilEkonomi;
+
+            let totalTiket = tiketVIP + tiketEksekutif + tiketEkonomi;
+
+            let formatRupiah = function(angka) {
+                return "Rp " + angka.toLocaleString("id-ID");
+            };
+
+            alert(
+                "===== HASIL PENJUALAN TIKET =====\n\n" +
+
+                "VIP\n" +
+                "Tiket terjual: " + tiketVIP +
+                "\nKeuntungan: " + formatRupiah(hasilVIP) +
+
+                "\n\nEKSEKUTIF\n" +
+                "Tiket terjual: " + tiketEksekutif +
+                "\nKeuntungan: " + formatRupiah(hasilEksekutif) +
+
+                "\n\nEKONOMI\n" +
+                "Tiket terjual: " + tiketEkonomi +
+                "\nKeuntungan: " + formatRupiah(hasilEkonomi) +
+
+                "\n\nTotal tiket terjual: " + totalTiket +
+                "\nTotal keuntungan: " + formatRupiah(totalKeuntungan)
+            );
+
+        } catch (error) {
+            alert("Terjadi kesalahan: " + error.message);
+
+        } finally {
+            console.log("Perhitungan penjualan tiket selesai");
+        }
+    }
+
+    penjualanTiket();
+
+</script>
+</body>
+</html>
+
+</body>
+</html>

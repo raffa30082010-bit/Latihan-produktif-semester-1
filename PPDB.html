@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+      
+      
+//Soal 1//
+//Study Case Seleksi Beasiswa Sekolah//
+       
+let nilairata = 87;
+let tunggakan = false;
+let nilaiwawancara = 79;
+
+if (nilairata >= 85) {
+    if (tunggakan === false) {
+        console.log("Lolos ke tahap wawancara");
+
+        if (nilaiwawancara >= 75) {
+            console.log("Selamat, mendapatkan beasiswa");
+        } else {
+            console.log("Tidak mendapatkan beasiswa");
+        }
+
+    } else {
+        console.log("Tidak lolos karena memiliki tunggakan");
+    }
+} else {
+    console.log("Tidak lolos karena nilai rata-rata kurang dari 85");
+}
+
+
+//Soal 2//
+//Study Case Pendaftaran Ekstrakurikuler//
+
+let ekskul = true
+let nilaiprod = 84
+let teslogika = 86
+let wawancara = true
+
+if (ekskul === true){
+    console.log("Terdaftar")
+}else{
+    console.log("Anda Tidak Terdaftar")
+}
+
+if(nilaiprod > 80) {
+    console.log("Lolos Lanjut Tes Logika")
+}else{
+    console.log("Nilai Tidak Memenuhi Kriteria")
+}
+
+if(teslogika > 70) {
+    console.log("Lanjut Ke tahap Berikutnya")
+}else{
+    console.log("Mohon Maaf Nilai Kurang")
+}
+
+if(wawancara === true) {
+    console.log("Selamat Siswa Diterima Sebagai Anggota")
+}else{
+    console.log("Maaf Siswa Belum Diterima")
+}
+
+
+//Soal 3//
+//Study Case Pembelian Laptop Untuk Siswa//
+
+let kartu = true;
+let inputharga = 7000000;
+let inputDp = 32;
+let jaminan = true;
+
+let hargalaptop = Number(inputharga);
+let Dp = Number(inputDp);
+
+if (kartu === true) {
+    console.log("Pemeriksaan Nilai Transaksi");
+
+    if (hargalaptop >= 5000000) {
+        console.log("Wajib Membayar DP");
+
+        if (Dp >= 30) {
+            console.log("DP Sesuai, Lanjut ke Transaksi");
+
+            if (jaminan === true) {
+                console.log("Cicilan Disetujui");
+            } else {
+                console.log("Pengajuan Ditolak");
+            }
+        } else {
+            console.log("DP Tidak Memenuhi Syarat");
+        }
+    } else {
+        console.log("Tidak Perlu Membayar DP");
+
+        if (jaminan === true) {
+            console.log("Cicilan Disetujui");
+        } else {
+            console.log("Pengajuan Ditolak");
+        }
+    }
+} else {
+    console.log("Maaf, Tidak Bisa");
+}
+
+
+//Soal 4//
+//Study Case Seleksi Lomba Coding//
+
+let nilaiprog = 92;
+let nilaialgo = 87;
+let nilaicod = 85;
+let pelanggaran = false;
+
+if (nilaiprog > 80) {
+    console.log("Siswa Masuk Seleksi");
+
+    if (nilaialgo > 80) {
+        console.log("Lanjut Tes Coding");
+
+        if (nilaicod > 75) {
+            console.log("Guru Memeriksa Kedisiplinan");
+
+            if (pelanggaran === false) {
+                console.log("Siswa Ditetapkan Sebagai Peserta Lomba");
+            } else {
+                console.log("Mohon Maaf Siswa Memiliki Pelanggaran");
+            }
+
+        } else {
+            console.log("Maaf Nilai Siswa Kurang");
+        }
+
+    } else {
+        console.log("Mohon Maaf Siswa Gagal");
+    }
+
+} else {
+    console.log("Mohon Maaf Nilai Kurang");
+}
+
+//Soal 5//
+//Study Case Penerimaan Magang di Software House//
+
+
+let siswaMagang = true;
+let nilaiProduktifMagang = 81;
+let punyaPortofolio = true;
+let nilaiCodingMagang = 80;
+let hasilWawancara = "lulus";
+
+if (siswaMagang === true) {
+    if (nilaiProduktifMagang >= 80) {
+        console.log("Lolos Seleksi Awal");
+
+        if (punyaPortofolio === true) {
+            console.log("Lanjut Tes Coding");
+
+            if (nilaiCodingMagang >= 75) {
+                console.log("Lanjut Wawancara");
+
+                if (hasilWawancara === "lulus") {
+                    console.log("Selamat, Diterima Magang");
+                } else {
+                    console.log("Tidak Diterima Magang");
+                }
+
+            } else {
+                console.log("Gagal Tes Coding");
+            }
+
+        } else {
+            console.log("Tidak Memiliki Portofolio");
+        }
+
+    } else {
+        console.log("Gagal Seleksi Awal");
+    }
+
+} else {
+    console.log("Khusus Siswa SMK");
+}
+//Soal 6//
+//PDBB SMK Wikrama Bogor//
+
+
+let nilairapor = 91;
+let nilaiprestasi = 91;
+let numerasi = 80;
+let jurusan = 70;
+let diterima = false;
+let tahunkedua = false;
+
+if (nilairapor >= 85) {
+    console.log("Selamat Datang di Jalur Rapor");
+
+    if (numerasi >= 75) {
+        console.log("Lanjut Tes Jurusan");
+
+        if (jurusan >= 65) {
+            console.log("Diterima di Jurusan yang Dipilih");
+            diterima = true;
+        } else {
+            console.log("Maaf, Belum Diterima");
+        }
+    } else {
+        console.log("Nilai Numerasi Kurang");
+    }
+
+} else if (nilaiprestasi >= 75) {
+    console.log("Selamat Datang di Jalur Prestasi");
+
+    if (numerasi >= 75) {
+        console.log("Lanjut Tes Jurusan");
+
+        if (jurusan >= 65) {
+            console.log("Diterima di Jurusan yang Dipilih");
+            diterima = true;
+        } else {
+            console.log("Maaf, Belum Diterima");
+        }
+    } else {
+        console.log("Nilai Numerasi Kurang");
+    }
+
+} else {
+    console.log("Tidak Lolos Seleksi Administrasi");
+}
+
+if (diterima === false) {
+    if (nilairapor > 70 || nilaiprestasi > 70) {
+        tahunkedua = true;
+    }
+
+    if (tahunkedua === true) {
+        console.log("Silakan Coba Tahun Kedua");
+    } else {
+        console.log("Tidak Bisa Coba Tahun Kedua");
+    }
+}
+
+    </script>
+</body>
+</html>
